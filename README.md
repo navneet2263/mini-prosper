@@ -1,62 +1,103 @@
-# WellSim — Production Well Performance Simulator
+# Mini-PROSPER: Well Performance & Nodal Analysis Simulator
 
-A simplified, PROSPER-style **web-based nodal analysis tool** for vertical oil and gas wells, built with Next.js, TypeScript, React, and Recharts.
+## Overview
 
-## Getting Started
+Mini-PROSPER is a web-based petroleum engineering application designed to perform well performance analysis and production optimization studies. The project is inspired by industry-standard production engineering software workflows and focuses on combining reservoir inflow performance (IPR) and vertical lift performance (VLP) to determine the operating conditions of a producing well.
 
-```bash
-npm install
-npm run dev
-```
+The objective of this project is to provide an interactive platform for petroleum engineers and students to understand well deliverability, pressure-rate relationships, nodal analysis, and production optimization concepts.
 
-Open [http://localhost:3000](http://localhost:3000).
+---
 
-For a production build:
+## Features
 
-```bash
-npm run build
-npm run start
-```
+### Reservoir Inflow Performance (IPR)
 
-## Workflow
+Supports multiple IPR models:
 
-1. **Well Configuration** (`/well-config`) — general well data + oil/gas PVT inputs (user-supplied, no correlations).
-2. **Reservoir Inflow / IPR** (`/ipr`) — Linear PI, Vogel, or Gas Deliverability models.
-3. **Vertical Lift Performance / VLP** (`/vlp`) — Simple analytical VLP (Darcy-Weisbach friction + hydrostatic head); Hagedorn-Brown is scaffolded but not implemented.
-4. **Nodal Analysis** (`/nodal`) — numerically intersects the IPR and VLP curves at the bottomhole node to find the operating point.
-5. **Sensitivity Analysis** (`/sensitivity`) — sweeps reservoir, tubing, and fluid parameters and overlays the resulting curves.
-6. **Report Summary** (`/report`) — consolidated results with a Markdown export.
-7. **Limitations & Scope** (`/limitations`) — documents current assumptions and the future upgrade roadmap.
+- Linear Productivity Index (PI) Model
+- Vogel IPR Correlation
+- Fetkovich IPR Model
+- Gas Well Deliverability Models
+
+Used for analyzing reservoir capability and predicting production rates under different flowing bottom-hole pressures.
+
+---
+
+### Vertical Lift Performance (VLP)
+
+Models tubing performance by considering pressure losses occurring during fluid flow from the reservoir to the surface.
+
+VLP analysis includes:
+
+- Hydrostatic pressure effects
+- Frictional pressure losses
+- Tubing performance behavior
+- Flow rate vs pressure relationship
+
+---
+
+### Nodal Analysis
+
+Integrated IPR-VLP analysis to determine:
+
+- Well operating point
+- Optimum production rate
+- Flowing bottom-hole pressure
+- Well deliverability
+
+The intersection of IPR and VLP curves represents the stable operating condition of the well.
+
+---
+
+### Sensitivity Analysis
+
+Evaluate the impact of changing important production parameters:
+
+- Reservoir pressure
+- Tubing parameters
+- Wellhead pressure
+- Fluid and production conditions
+
+Helps understand production optimization opportunities.
+
+---
+
+### Interactive Visualization
+
+- Dynamic IPR curves
+- VLP curves
+- Operating point visualization
+- Production performance plots
+
+---
+
+## Engineering Concepts Used
+
+This project integrates fundamental petroleum engineering principles including:
+
+- Reservoir Engineering
+- Production Engineering
+- Nodal Analysis
+- Multiphase Flow Concepts
+- Well Performance Optimization
+- Artificial Lift Screening Concepts
+
+---
+
+## Technology Stack
+
+### Frontend
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+
+### Calculations
+- TypeScript-based engineering calculation modules
+
+### Visualization
+- Interactive charts and graphical analysis
+
+---
 
 ## Project Structure
-
-```
-src/
-  app/                     Next.js App Router pages (one per workflow stage)
-  components/
-    layout/                Sidebar (wellbore depth-rail nav), TopBar, AppShell
-    forms/                 WellInputForm, IPRModelSelector, VLPModelSelector, ReportGenerator
-    plots/                 IPRPlot, NodalPlot, SensitivityPlot (Recharts)
-    ui/                    Field, SelectField, Panel, MetricCard, PageHeader
-  lib/
-    calculations/
-      ipr.ts               Linear PI, Vogel, Gas Deliverability models
-      vlp.ts                Analytical VLP + Hagedorn-Brown placeholder architecture
-      nodal.ts              IPR/VLP intersection solver (numerical interpolation)
-      sensitivity.ts         Parameter sweep engine
-    store/
-      useWellStore.ts        Zustand store holding well config + model inputs across pages
-  types/
-    well.ts                  TypeScript interfaces for all engineering inputs/outputs
-```
-
-Calculations are fully separated from the UI — every formula lives in `lib/calculations/` with comments explaining
-the underlying petroleum engineering relationship, so the logic can be audited, unit tested, or defended
-independently of the dashboard.
-
-## Engineering Scope
-
-See the in-app **Limitations & Scope** page for the full list. In short: vertical wells only, constant/user-supplied
-PVT properties (no correlations), single-phase analytical VLP (Hagedorn-Brown and Beggs-Brill are future work), and
-no artificial lift or transient reservoir modeling. This is a screening-level teaching and portfolio tool, not a
-substitute for commercial nodal analysis software.
