@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* ---- Well Sim Design Tokens ---- */
+  --wsn-bg: #0b1114;
+  --wsn-bg-raised: #101a1f;
+  --wsn-panel: #121b20;
+  --wsn-panel-2: #17232a;
+  --wsn-border: #223038;
+  --wsn-border-strong: #2c3d47;
+
+  --wsn-text: #eaf0f2;
+  --wsn-text-muted: #8ea0a9;
+  --wsn-text-faint: #56676f;
+
+  --wsn-oil: #e8a33d;      /* amber - oil / liquid */
+  --wsn-oil-dim: #6b5327;
+  --wsn-gas: #3fc7b0;      /* teal - gas */
+  --wsn-gas-dim: #235650;
+  --wsn-water: #4f8fe8;    /* blue - water */
+  --wsn-alert: #e2574c;    /* red - warnings / skin damage */
+  --wsn-grid: #1b262c;
+
+  --font-display: 'Space Grotesk', ui-sans-serif, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+* {
+  border-color: var(--wsn-border);
+}
+
+html, body {
+  background: var(--wsn-bg);
+  color: var(--wsn-text);
+  font-family: var(--font-body);
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(232, 163, 61, 0.05), transparent 40%),
+    radial-gradient(circle at 85% 100%, rgba(63, 199, 176, 0.05), transparent 40%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono, code, .tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--wsn-bg); }
+::-webkit-scrollbar-thumb { background: var(--wsn-border-strong); border-radius: 4px; }
+
+/* Depth-rail tick marks used in sidebar nav */
+.depth-tick {
+  position: relative;
+}
+.depth-tick::before {
+  content: '';
+  position: absolute;
+  left: -17px;
+  top: 50%;
+  width: 10px;
+  height: 1px;
+  background: var(--wsn-border-strong);
+}
+
+.card {
+  background: var(--wsn-panel);
+  border: 1px solid var(--wsn-border);
+  border-radius: 8px;
+}
+
+.card-raised {
+  background: var(--wsn-panel-2);
+  border: 1px solid var(--wsn-border-strong);
+  border-radius: 8px;
+}
+
+input[type="number"], input[type="text"], select {
+  background: var(--wsn-bg-raised);
+  border: 1px solid var(--wsn-border-strong);
+  color: var(--wsn-text);
+  font-family: var(--font-mono);
+}
+
+input[type="number"]:focus, input[type="text"]:focus, select:focus {
+  outline: 2px solid var(--wsn-oil);
+  outline-offset: 1px;
+  border-color: var(--wsn-oil);
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
